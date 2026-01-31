@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- Author of this game -->
+  <meta name="author" content="Shane R">
+
+  <title>Bear Ninja Hunter</title>
+</head>
+
+<body>
+
+  <h1>Bear Ninja Hunter</h1>
+
+  <!-- This is where the game results will show up -->
+  <p id="gameResults">Game results will appear here.</p>
+
+  <script>
+    // Ask the player for their name so we can personalize the game
+    let playerName = prompt("To continue, please enter your name:");
+
+    // Say hello to the player with an alert
+    alert("Welcome to Bear Ninja Hunter, " + playerName + "!");
+
+    // Ask the player to pick their character
+    let playerChoice = prompt("Please choose Bear, Ninja, or Hunter:");
+
+    // For this version, the computer always chooses Bear
+    const computerChoice = "Bear";
+
+    // We'll figure out who wins and store the message here
+    let winnerMessage = "";
+
+    // Check what the player picked
+    if (playerChoice === "Bear") {
+
+      // Decide the outcome based on what the computer picked
+      switch (computerChoice) {
+        case "Bear":
+          winnerMessage = "It's a tie!";
+          break;
+        case "Ninja":
+          winnerMessage = "Bear beats Ninja. You win!";
+          break;
+        case "Hunter":
+          winnerMessage = "Hunter beats Bear. Computer wins!";
+          break;
+      }
+
+    } else if (playerChoice === "Ninja") {
+
+      switch (computerChoice) {
+        case "Bear":
+          winnerMessage = "Bear beats Ninja. Computer wins!";
+          break;
+        case "Ninja":
+          winnerMessage = "It's a tie!";
+          break;
+        case "Hunter":
+          winnerMessage = "Ninja beats Hunter. You win!";
+          break;
+      }
+
+    } else if (playerChoice === "Hunter") {
+
+      switch (computerChoice) {
+        case "Bear":
+          winnerMessage = "Hunter beats Bear. You win!";
+          break;
+        case "Ninja":
+          winnerMessage = "Ninja beats Hunter. Computer wins!";
+          break;
+        case "Hunter":
+          winnerMessage = "It's a tie!";
+          break;
+      }
+
+    } else {
+      // If the player typed something unexpected (we're ignoring this for now)
+      winnerMessage = "Invalid choice entered.";
+    }
+
+    // Build a string for the console with all the info
+    let consoleMessage =
+      "Player Name: " + playerName +
+      " | Player Choice: " + playerChoice +
+      " | Computer Choice: " + computerChoice +
+      " | Result: " + winnerMessage;
+
+    // Build the message that will show up on the page
+    let pageMessage =
+      `Welcome ${playerName}!<br>
+       You chose ${playerChoice}.<br>
+       The computer chose ${computerChoice}.<br>
+       <strong>${winnerMessage}</strong>`;
+
+    // Print the console message so we can see it in DevTools
+    console.log(consoleMessage);
+
+    // Show the results on the page for the player
+    document.getElementById("gameResults").innerHTML = pageMessage;
+  </script>
+
+</body>
+</html>
